@@ -4,10 +4,27 @@
     <meta charset="UTF-8">
     <title>Training Widget</title>
     <style>
-        body { font-family: Arial, sans-serif; padding: 16px; background: #f9f9f9; }
-        .box { padding: 16px; background: #fff; border: 1px solid #ddd; border-radius: 8px; max-width: 600px; margin: auto; }
-        pre { background: #f0f0f0; padding: 8px; border-radius: 4px; overflow-x: auto; }
-        #error { color: red; }
+        body {
+            font-family: Arial, sans-serif;
+            padding: 16px;
+            background: #f9f9f9;
+        }
+        .box {
+            padding: 16px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: auto;
+        }
+        pre {
+            background: #eee;
+            padding: 12px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        #loading { font-style: italic; }
+        #error { color: red; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -19,27 +36,19 @@
     </div>
 
     <script>
-        async function loadWorkflowData() {
+        async function loadTrainings() {
             const loadingEl = document.getElementById("loading");
             const outputEl = document.getElementById("output");
             const errorEl = document.getElementById("error");
 
             try {
-                // PRODUCTION N8N webhook URL
                 const response = await fetch("https://n8n-lab1.tevpro.dev/webhook/poc-get-trainings");
-
-                if (!response.ok) throw new Error("Failed to fetch workflow data");
+                if (!response.ok) throw new Error("Failed to fetch API data");
 
                 const data = await response.json();
 
                 loadingEl.style.display = "none";
-
-                // Format N8N output as plain text
-                if (Array.isArray(data)) {
-                    outputEl.textContent = data.map(item => JSON.stringify(item.json, null, 2)).join("\n\n");
-                } else {
-                    outputEl.textContent = JSON.stringify(data, null, 2);
-                }
+                outputEl.textContent = JSON.stringify(data, null, 2); // display as plain text
 
             } catch (err) {
                 loadingEl.style.display = "none";
@@ -47,7 +56,7 @@
             }
         }
 
-        loadWorkflowData();
+        loadTrainings();
     </script>
 </body>
 </html>
